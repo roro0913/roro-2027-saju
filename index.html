@@ -397,7 +397,7 @@ svg.wave{width:100%;height:auto;display:block;overflow:visible}
 .support .s-eyebrow{font-size:9.5px;font-weight:800;letter-spacing:.14em;color:var(--gold);position:relative}
 .support h3{font-size:19px;margin:8px 0 6px;color:#FFF8EC;position:relative}
 .support p{margin:0;font-size:12.5px;color:rgba(245,240,230,.76);line-height:1.65;position:relative}
-.tier-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;position:relative}
+.tier-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px;position:relative}
 .tier{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--gold-line-soft);
   background:rgba(255,255,255,.045);border-radius:16px;padding:11px 12px 10px;cursor:pointer;font-family:inherit;
   text-align:left;transition:all .16s ease;color:var(--ivory)}
@@ -406,6 +406,11 @@ svg.wave{width:100%;height:auto;display:block;overflow:visible}
 .tier .te{font-size:23px;line-height:1.15}
 .tier .tn{font-size:12px;color:var(--ivory);font-weight:700;line-height:1.35;margin-top:2px}
 .tier .ta{font-size:11px;color:var(--gold);font-weight:800;letter-spacing:.01em}
+/* 1,000원 하나만 남은 뒤로는 가로 한 줄 카드로 */
+.tier:only-child{flex-direction:row;align-items:center;gap:12px;padding:13px 14px}
+.tier:only-child .te{font-size:26px;line-height:1}
+.tier:only-child .tn{font-size:13.5px;margin-top:0}
+.tier:only-child .ta{margin-left:auto;font-size:12.5px}
 .support-note{font-size:10.5px;color:var(--faint);margin-top:11px;line-height:1.6;text-align:center;position:relative}
 
 /* 후원 시트 */
@@ -658,22 +663,13 @@ svg.wave{width:100%;height:auto;display:block;overflow:visible}
     <section class="support" id="support">
       <span class="s-eyebrow">100% FREE · 자발적인 응원</span>
       <h3>로로에게 선물하기 🍪</h3>
-      <p>2027년 운세 네 가지는 모두 무료예요. 로로가 밤새 별을 세느라 배가 고프다면, 간식 하나 사주실 수 있어요.</p>
+      <p>2027년 운세 네 가지는 모두 무료예요. 로로가 밤새 별을 세느라 배가 고프다면, 붕어빵 하나 사주실 수 있어요.</p>
       <div class="tier-grid">
         <button class="tier" data-tier="cookie" type="button">
           <span class="te">🍪</span><span class="tn">로로 붕어빵 하나</span><span class="ta">1,000원</span>
         </button>
-        <button class="tier" data-tier="coffee" type="button">
-          <span class="te">☕</span><span class="tn">로로 아아 한 잔</span><span class="ta">5,000원</span>
-        </button>
-        <button class="tier" data-tier="cake" type="button">
-          <span class="te">🍰</span><span class="tn">로로 당 충전 케이크</span><span class="ta">10,000원</span>
-        </button>
-        <button class="tier" data-tier="bag" type="button">
-          <span class="te">🎒</span><span class="tn">로로 새 가방 보태기</span><span class="ta">30,000원</span>
-        </button>
       </div>
-      <div class="support-note">후원하지 않아도 모든 운세를 그대로 볼 수 있어요. 응원의 마음만으로도 충분해요 💛</div>
+      <div class="support-note">선물은 마음뿐이어도 괜찮아요. 모든 운세는 그대로 볼 수 있어요 💛</div>
     </section>
 
     <div class="result-foot" id="result-foot">
@@ -717,37 +713,19 @@ svg.wave{width:100%;height:auto;display:block;overflow:visible}
      카카오페이 송금 링크를 아래 따옴표 안에 넣으면
      후원 시트의 버튼이 그 링크로 바로 연결됩니다.
      지금은 금액을 직접 입력하는 카카오페이 QR 송금 링크 하나를
-     네 단계에 모두 연결해 두었습니다.
+     1,000원 붕어빵 선물에 연결해 두었습니다.
      비워 두면 "준비 중" 안내가 부드럽게 나오고,
      나머지 기능은 아무것도 깨지지 않습니다.
   ========================================================= */
   const KAKAOPAY_LINK = 'https://qr.kakaopay.com/FKtd5i3WS';
   const SUPPORT_LINKS = {
-    cookie: KAKAOPAY_LINK,   /* 1,000원 · 로로 붕어빵 */
-    coffee: KAKAOPAY_LINK,   /* 5,000원 · 로로 아아 한 잔 */
-    cake:   KAKAOPAY_LINK,   /* 10,000원 · 로로 당 충전 케이크 */
-    bag:    KAKAOPAY_LINK    /* 30,000원 · 로로 새 가방 보태기 */
+    cookie: KAKAOPAY_LINK    /* 1,000원 · 로로 붕어빵 */
   };
 
   const SUPPORT_TIERS = {
     cookie: {
       emoji:'🍪', title:'로로 붕어빵 하나 선물하기', price:'1,000원', tag:'간식',
       msg:'겨울 밤하늘 계산하다 출출해진 로로에게 붕어빵 하나! 🍪 작은 응원 하나가 로로를 하루 종일 웃게 해요.',
-      line:'2027년 운세는 전부 무료예요. 후원은 순수한 응원이고, 후원하지 않아도 모든 결과를 그대로 볼 수 있어요.'
-    },
-    coffee: {
-      emoji:'☕', title:'로로 아아 한 잔 선물하기', price:'5,000원', tag:'카페인',
-      msg:'새벽까지 12궁이랑 별자리를 세우는 로로에게 아아 한 잔! ☕ 오늘 하루 집중력이 두 배가 돼요.',
-      line:'2027년 운세는 전부 무료예요. 후원은 순수한 응원이고, 후원하지 않아도 모든 결과를 그대로 볼 수 있어요.'
-    },
-    cake: {
-      emoji:'🍰', title:'로로 당 충전 케이크 선물하기', price:'10,000원', tag:'당 충전',
-      msg:'운세 문구 쓰다 머리가 멍해진 로로에게 케이크 한 조각! 🍰 당이 충전되면 문장이 더 다정해져요.',
-      line:'2027년 운세는 전부 무료예요. 후원은 순수한 응원이고, 후원하지 않아도 모든 결과를 그대로 볼 수 있어요.'
-    },
-    bag: {
-      emoji:'🎒', title:'로로 새 가방 보태주기', price:'30,000원', tag:'가방 마련',
-      msg:'필통이랑 수첩이 다 안 들어가는 로로의 낡은 가방을 바꿔 주는 큰 응원! 🎒 로로가 이 가방 메고 2027년을 또 열심히 다닐게요.',
       line:'2027년 운세는 전부 무료예요. 후원은 순수한 응원이고, 후원하지 않아도 모든 결과를 그대로 볼 수 있어요.'
     }
   };
