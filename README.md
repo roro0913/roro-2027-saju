@@ -10,8 +10,8 @@ https://roro0913.github.io/roro-2027-saju/
 
 ## 운세 4종
 
-- **자미두수** — 2027년 명궁·월별 기복·4대 영역·실수 3가지
-- **일본 운세** — 九星気学 본명성 + 2027년 오미쿠지(御神籤) + 길방위
+- **자미두수** — 2027년 명궁·월별 기복·4대 영역·실수 3가지 + 살(煞) 활용법·맞춤 개운법 + '2027 한 줄 부적' 카드(1080×1350 PNG)
+- **일본 운세** — 九星気学 본명성 + 인터랙티브 오미쿠지(御神籤) 뽑기(흉은 신사에 묶어 액땜) + 길방위
 - **인디언 운세** — 북미 원주민 수호동물(토템) 12종
 - **별자리 운세** — 서양 12궁 2027
 
@@ -19,22 +19,20 @@ https://roro0913.github.io/roro-2027-saju/
 
 `index.html` 안의 `SUPPORT_LINKS` 객체에 후원 링크를 넣으면
 후원 시트의 "카카오페이로 후원하기" 버튼이 그 주소로 연결됩니다.
-지금은 카카오페이 QR 송금 링크 하나(`KAKAOPAY_LINK`)를 네 단계에 모두 연결해 두었고,
+지금은 카카오페이 QR 송금 링크 하나(`KAKAOPAY_LINK`)를 1,000원 붕어빵 선물 한 항목에 연결해 두었고,
 보내는 사람이 송금 화면에서 금액을 직접 입력합니다.
+후원 시트의 '💛 붕어빵 보냈어요!' 버튼은 폭죽·로로 인사·랜덤 감사 카드를 보여 주는 재미용 연출입니다(실제 입금 확인 아님).
 링크를 비워 두면 "준비 중" 안내가 나오고 나머지 기능은 그대로 동작합니다.
 
 ```js
 const KAKAOPAY_LINK = 'https://qr.kakaopay.com/FKtd5i3WS';
 const SUPPORT_LINKS = {
-  cookie: KAKAOPAY_LINK,   // 1,000원 · 로로 붕어빵
-  coffee: KAKAOPAY_LINK,   // 5,000원 · 로로 아아 한 잔
-  cake:   KAKAOPAY_LINK,   // 10,000원 · 로로 당 충전 케이크
-  bag:    KAKAOPAY_LINK    // 30,000원 · 로로 새 가방 보태기
+  cookie: KAKAOPAY_LINK    // 1,000원 · 로로 붕어빵
 };
 ```
 
 ## 구성
 
-- `index.html` — 페이지 본문(스타일·스크립트 포함)
+- `index.html` — 페이지 본문(스타일·스크립트 포함). `../2027-saju-src/`의 shell.html·extra.css·markup.html·script.js를 `python3 work/build-2027-saju.py`로 합쳐 만든 결과물
 - `assets/roro_fortune.png` — 도사 로로 이미지
 - `assets/roro_loading.gif` — 로딩 애니메이션
