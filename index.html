@@ -392,6 +392,20 @@ svg.wave{width:100%;height:auto;display:block;overflow:visible}
 .omi-slip.bad .omi-rank{color:var(--coral-soft)}
 .omi-actions{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .omi-actions .btn-soft{width:100%;padding:11px}
+.omi-share-nudge{margin:2px 0 0;padding:9px 12px;border-radius:12px;text-align:center;
+  font-size:11.5px;font-weight:700;line-height:1.5;color:var(--gold-bright);
+  background:rgba(232,193,112,.1);border:1px dashed rgba(232,193,112,.42);
+  animation:nudgeIn .4s cubic-bezier(.22,.61,.36,1) both}
+@keyframes nudgeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.omi-share{animation:none}
+.btn-soft.omi-share{background:linear-gradient(180deg,#FCEFC9 0%,#F0D08B 42%,#DCAF5E 100%);color:#2A1E0A;
+  border-color:rgba(245,215,142,.85);font-weight:800;
+  box-shadow:0 14px 26px -18px rgba(232,193,112,.8), inset 0 1px 0 rgba(255,255,255,.6)}
+.btn-soft.omi-share.hot{animation:omiSharePulse 2.6s ease-in-out .5s infinite}
+@keyframes omiSharePulse{
+  0%,100%{box-shadow:0 0 0 1px rgba(232,193,112,.34), 0 6px 16px -12px rgba(232,193,112,.5)}
+  50%{box-shadow:0 0 0 1px rgba(232,193,112,.62), 0 10px 26px -8px rgba(232,193,112,.62)}
+}
 .omi-tie{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(232,131,107,.28)}
 .shrine{position:relative;width:200px;height:96px;margin:0 auto;max-width:100%}
 .shrine svg{display:block;width:200px;height:96px;max-width:100%}
@@ -2599,12 +2613,28 @@ svg.wave{width:100%;height:auto;display:block;overflow:visible}
     $('#omi-rows').innerHTML = o.rows.map(r => `<div class="omi-row"><b>${r.label}</b><span>${r.text}</span></div>`).join('');
     slip.classList.toggle('bad', o.rank === '凶');
     const tie = $('#omi-tie');
-    if (tie){ tie.hidden = o.rank !== '凶'; tie.classList.remove('tied'); }
-    $('#omi-actions').innerHTML = (o.rank === '凶' ? '<button class="btn-soft" id="btn-omi-tie">⛩ 신사에 묶어 액땜하기</button>' : '')
-      + '<button class="btn-soft gold" id="btn-omi-again">가볍게 다시 뽑기</button>';
+    if (tie){
+      tie.hidden = o.rank !== '凶';
+      tie.classList.remove('tied');
+      const note = tie.querySelector('.omi-tie-note');
+      if (note) note.textContent = '흉은 신사에 묶어 두고, 가벼운 마음으로 돌아가요 ⛩';
+    }
+    renderOmiActions();
     slip.hidden = false;
     requestAnimationFrame(() => slip.classList.add('show'));
     setTimeout(() => { try { slip.scrollIntoView({ behavior:'smooth', block:'nearest' }); } catch(e){} }, 160);
+  }
+
+  /* 오미쿠지 결과 아래 버튼 — 흉이면 묶기, 그 아래 공유·다시 뽑기 */
+  function renderOmiActions(){
+    const o = state.omi, box = $('#omi-actions');
+    if (!o || !box) return;
+    const tied = !!state.omiTied;
+    box.innerHTML =
+      (o.rank === '凶' && !tied ? '<button class="btn-soft" id="btn-omi-tie">⛩ 신사에 묶어 액땜하기</button>' : '')
+      + (tied ? '<p class="omi-share-nudge">⛩ 신사에 액운 묶기 완료! 친구한테 인증하고 복 나눠주기</p>' : '')
+      + `<button class="btn-soft gold omi-share${tied ? ' hot' : ''}" id="btn-omi-share">↗ 내 오미쿠지 결과 공유하기</button>`
+      + '<button class="btn-soft" id="btn-omi-again">가볍게 다시 뽑기</button>';
   }
 
   function omiShake(){
@@ -2639,15 +2669,17 @@ svg.wave{width:100%;height:auto;display:block;overflow:visible}
     tie.classList.remove('tied');
     void tie.offsetWidth;
     tie.classList.add('tied');
-    const b = $('#btn-omi-tie');
-    if (b) b.remove();
-    toast('흉은 신사에 묶어 두었어요 ⛩ 이제 가볍게 가요');
+    const note = tie.querySelector('.omi-tie-note');
+    if (note) note.textContent = '액운은 신사에 맡겨 두었어요 — 이제 복만 남았어요 ⛩';
+    renderOmiActions();
+    toast('흉은 신사에 묶어 두었어요 ⛩ 이제 친구한테 인증하고 복 나눠요');
   }
 
   $('#jp-body').addEventListener('click', e => {
     if (e.target.closest('#btn-omi-again')) return omiShake();
     if (e.target.closest('#btn-omi-shake')) return omiShake();
     if (e.target.closest('#btn-omi-tie')) return omiTie();
+    if (e.target.closest('#btn-omi-share')) return shareNow(omiShareText(), '2027 오미쿠지 · 로로');
     if (e.target.closest('#omi-box')) return omiShake();
   });
   $('#jp-body').addEventListener('keydown', e => {
@@ -2879,21 +2911,53 @@ svg.wave{width:100%;height:auto;display:block;overflow:visible}
     }
   }
 
+  /* =========================================================
+     공유 문구 — 받은 사람이 궁금해서 눌러 보게
+  ========================================================= */
+  function shareUrl(){ return location.href.split('#')[0]; }
+
+  function omiShareText(){
+    const o = state.omi;
+    if (!o) return '';
+    if (o.rank === '凶') return state.omiTied
+      ? '나 2027 오미쿠지 흉(凶) 나와서 신사에 묶어두고 액땜함 ㅋㅋㅋ 너는 대길 나오는지 뽑아 봐'
+      : '나 2027 오미쿠지 흉(凶) 나옴… 지금 신사에 묶고 올게 너도 뽑아 봐';
+    if (o.rank === '大吉') return '나 2027 오미쿠지 대길(大吉) 뜸!! 🎉 너는 뭐 나오는지 한 번 뽑아 봐';
+    return `나는 2027 오미쿠지 ${o.ko}(${o.rank}) 나옴! 올해 소원이랑 연애운까지 다 나오던데 너도 해 봐`;
+  }
+
+  function tabShareText(){
+    const p = state.p;
+    if (state.tab === 'jp'){
+      const omi = omiShareText();
+      if (omi) return omi;
+      return `나는 2027 일본 운세에서 ${p.jp.star.ko.replace(/\s/g, '')} · ${p.jp.k2027} 나왔어. 오미쿠지도 뽑아 주던데 너는 뭐 나오는지 해 봐`;
+    }
+    if (state.tab === 'native') return `나는 2027 수호동물 ${p.native.t.name} 나왔는데, 너는 무슨 동물 나와? 해 봐`;
+    if (state.tab === 'zodiac') return `나는 2027 별자리 ${p.zodiac.z.name} 나왔는데, 너는 뭐 나와? 해 봐`;
+    return `나는 2027 ${p.zami.star.hanja} ${p.zami.star.name} · ${p.zami.change.k} 나왔는데, 너는 무슨 별 나와? 해 봐`;
+  }
+
+  async function shareNow(text, title){
+    if (!text) return;
+    const url = shareUrl();
+    if (navigator.share){
+      try { await navigator.share({ title: title || '2027 신년운세 · 로로', text, url }); return; }
+      catch (e){ if (e && e.name === 'AbortError') return; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      try {
+        await navigator.clipboard.writeText(text + ' → ' + url);
+        toast('공유 문구를 복사했어요 📋 친구에게 붙여넣기만 하면 돼요');
+        return;
+      } catch (e){}
+    }
+    toast('이 브라우저에서는 공유를 지원하지 않아요');
+  }
+
   $('#btn-save-card').addEventListener('click', drawCard);
   $('#btn-save-charm').addEventListener('click', drawCharm);
-  $('#btn-share').addEventListener('click', async () => {
-    const s = modeSummary();
-    const text = `${state.name} 님의 2027 정미년 — ${s.tag} ${s.main}(${s.kw}) 🔮 로로의 2027 신년운세 4종`;
-    if (navigator.share){
-      try { await navigator.share({ title:'2027 신년운세 · 로로', text, url: location.href }); }
-      catch (e){}
-    } else if (navigator.clipboard){
-      try { await navigator.clipboard.writeText(text + ' ' + location.href); toast('공유 문구를 복사했어요'); }
-      catch (e){ toast('이 브라우저에서는 공유를 지원하지 않아요'); }
-    } else {
-      toast('이 브라우저에서는 공유를 지원하지 않아요');
-    }
-  });
+  $('#btn-share').addEventListener('click', () => shareNow(tabShareText(), '2027 신년운세 · 로로'));
 
   /* =========================================================
      후원 시트
