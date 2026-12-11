@@ -1044,10 +1044,10 @@ svg.wave{width:100%;height:auto;display:block;overflow:visible}
   };
 
   const AREA_PUSH = {
-    재물:'연봉·단가·정산 이야기',
+    재물:'연봉·단가·정산 같은 돈 이야기',
     커리어:'이직·승진·새 프로젝트 제안',
-    연애:'고백·소개·관계 한 단계 더',
-    건강:'운동·수면 루틴'
+    연애:'고백이나 소개, 관계를 한 단계 더 여는 일',
+    건강:'운동과 수면 루틴'
   };
   const AREA_CARE = {
     재물:'큰 지출과 보증·투자 결정을 다음 달로 미루세요.',
@@ -1561,8 +1561,8 @@ svg.wave{width:100%;height:auto;display:block;overflow:visible}
     const topArea = ranked[0], lowArea = ranked[ranked.length - 1];
     const sals = shuffle(SALS, rnd).slice(0, rnd() < 0.55 ? 3 : 2);
     const gaeun = {
-      push: `${topArea.key} ${topArea.score}점 — 2027년에 가장 힘이 실리는 자리예요. ${peakLabel}에 ${AREA_PUSH[topArea.key]}를 꺼내면 반응이 가장 빨라요.`,
-      care: `${lowArea.key} ${lowArea.score}점 — 상대적으로 비어 있는 자리예요. ${worstLabel}엔 ${AREA_CARE[lowArea.key]}`,
+      push: `${topArea.key} ${topArea.score}점 — 2027년에 가장 힘이 실리는 자리예요. ${peakLabel}엔 ${AREA_PUSH[topArea.key]}에 특히 힘이 실리니, 그때를 기다렸다가 움직이세요.`,
+      care: `${lowArea.key} ${lowArea.score}점 — 상대적으로 가장 덜 채워진 자리예요. ${worstLabel}엔 ${AREA_CARE[lowArea.key]}`,
       habit: luck.habit, color: luck.color, hex: luck.hex, dir: luck.dir, num: luck.num, month: peakLabel
     };
 
