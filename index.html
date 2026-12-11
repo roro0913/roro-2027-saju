@@ -526,6 +526,51 @@ svg.wave{width:100%;height:auto;display:block;overflow:visible}
   border-radius:99px;padding:2px 7px}
 .bujeok-actions{margin-top:12px}
 .bujeok-actions .btn-soft{width:100%;padding:12px}
+
+/* ================= 후원 감사 연출 ================= */
+.sup-done{display:block;width:100%;margin-top:10px;border:0;border-radius:14px;padding:13px;cursor:pointer;
+  font-family:inherit;font-size:13px;font-weight:800;color:#2A1E0A;
+  background:linear-gradient(180deg,var(--gold-bright),var(--gold));
+  box-shadow:0 12px 24px -14px rgba(232,193,112,.9)}
+.sup-done:active{transform:scale(.99)}
+.thanks-backdrop{position:fixed;inset:0;z-index:120;display:none;align-items:flex-start;justify-content:center;
+  padding:26px 18px calc(26px + env(safe-area-inset-bottom));overflow-y:auto;
+  background:radial-gradient(120% 90% at 50% 0%, rgba(60,47,38,.92) 0%, rgba(11,14,32,.96) 58%, rgba(7,9,22,.98) 100%)}
+.thanks-backdrop.open{display:flex;animation:fadeIn .25s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:121}
+.thanks-panel{position:relative;z-index:122;width:100%;max-width:340px;text-align:center;margin:auto}
+.thanks-roro{width:128px;height:128px;margin:0 auto;border-radius:50%;overflow:hidden;
+  border:2px solid rgba(232,193,112,.55);box-shadow:0 20px 40px -20px #000;
+  background:radial-gradient(circle at 50% 30%, rgba(232,193,112,.22), rgba(0,0,0,0));
+  transform-origin:50% 92%;animation:roroBow 1.9s cubic-bezier(.34,.06,.36,1) both}
+.thanks-roro img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes roroBow{
+  0%{transform:rotate(0deg) translateY(0) scale(1)}
+  18%{transform:rotate(-6deg) translateY(-2px) scale(1.01)}
+  38%{transform:rotate(11deg) translateY(6px) scale(.975)}
+  58%{transform:rotate(2deg) translateY(0) scale(1)}
+  76%{transform:rotate(9deg) translateY(5px) scale(.98)}
+  100%{transform:rotate(0deg) translateY(0) scale(1)}
+}
+.thanks-bubble{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:800;color:#2A1E0A;
+  background:linear-gradient(180deg,var(--gold-bright),var(--gold));border-radius:99px;padding:6px 13px;
+  animation:bubbleIn .5s .45s both;box-shadow:0 10px 22px -14px rgba(232,193,112,.9)}
+@keyframes bubbleIn{from{opacity:0;transform:translateY(6px) scale(.9)}to{opacity:1;transform:none}}
+.thanks-copy h3{margin:14px 0 0;font-family:var(--serif);font-size:20px;color:#FFF8EC}
+.thanks-copy p{margin:6px 0 0;font-size:12px;color:rgba(245,240,230,.72);line-height:1.6}
+.thanks-card{margin-top:16px;border-radius:18px;padding:18px 16px 16px;border:1px solid rgba(232,193,112,.45);
+  background:linear-gradient(160deg, rgba(62,48,38,.62) 0%, rgba(24,29,60,.95) 55%, rgba(18,22,48,.97) 100%);
+  box-shadow:0 24px 44px -28px #000, 0 0 30px -18px rgba(232,193,112,.5)}
+.thanks-card.pop{animation:cardPop .5s cubic-bezier(.22,.61,.36,1) both}
+@keyframes cardPop{0%{opacity:0;transform:translateY(12px) scale(.93) rotate(-2deg)}100%{opacity:1;transform:none}}
+.thanks-card .tc-emoji{font-size:36px;line-height:1;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.thanks-card .tc-tag{font-size:9.5px;font-weight:800;letter-spacing:.16em;color:var(--gold);margin-top:10px}
+.thanks-card h4{margin:7px 0 0;font-family:var(--serif);font-size:20px;color:#FFF8EC;line-height:1.4}
+.thanks-card p{margin:9px 0 0;font-size:12.5px;color:#DFD9CB;line-height:1.72}
+.thanks-actions{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.thanks-actions .btn-soft{width:100%;padding:12px}
+.thanks-tip{font-size:10.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
 </style>
 </head>
 <body>
@@ -801,8 +846,33 @@ svg.wave{width:100%;height:auto;display:block;overflow:visible}
       <b id="sup-hint-b">카카오페이 송금 화면이 열리면 1,000원을 입력해 주세요</b>
       <span id="sup-hint-s">금액은 직접 입력하는 링크예요. 보내 주신 마음은 로로에게 그대로 전해져요.</span>
     </div>
+    <button class="sup-done" id="btn-sup-done" type="button">💛 붕어빵 보냈어요!</button>
     <button class="sup-heart" id="sup-heart" type="button">응원의 마음만 보내기 💛</button>
     <button class="sup-close" id="sup-close" type="button">닫기</button>
+  </div>
+</div>
+
+<!-- 후원 감사 연출 -->
+<div class="thanks-backdrop" id="thanks-backdrop">
+  <canvas class="confetti" id="confetti-canvas"></canvas>
+  <div class="thanks-panel">
+    <div class="thanks-roro"><img src="assets/roro_fortune.png" alt="절하는 로로"></div>
+    <div class="thanks-bubble">붕어빵 고마워요! 🙇</div>
+    <div class="thanks-copy">
+      <h3 id="thanks-head">복 한 스푼, 받아 두세요</h3>
+      <p>로로가 2027년의 복을 한 스푼 얹어 드릴게요 🍪</p>
+    </div>
+    <div class="thanks-card pop" id="thanks-card">
+      <div class="tc-emoji" id="thanks-emoji">🍪</div>
+      <div class="tc-tag">로로의 2027 감사 카드</div>
+      <h4 id="thanks-title">복 한 스푼</h4>
+      <p id="thanks-line"></p>
+    </div>
+    <div class="thanks-actions">
+      <button class="btn-soft" id="btn-thanks-again" type="button">🍀 다른 카드 또 보기</button>
+      <button class="btn-soft gold" id="btn-thanks-close" type="button">닫기</button>
+    </div>
+    <p class="thanks-tip">복은 여러 번 받아도 좋아요 · 실제 입금 여부와 상관없이 재미로 보는 연출이에요</p>
   </div>
 </div>
 
@@ -1497,7 +1567,7 @@ svg.wave{width:100%;height:auto;display:block;overflow:visible}
      state
   ========================================================= */
   const state = { name:'', birth:'', cal:'양력', gender:'선택 안 함', time:'', noTime:false, tab:'zami', p:{},
-    omi:null, omiTied:false, omiShaking:false };
+    omi:null, omiTied:false, omiShaking:false, thanksIdx:-1 };
 
   function seedStr(){ return [state.name || 'guest', state.birth, state.cal, state.gender, state.noTime ? 'unknown' : state.time].join('|'); }
   function birthParts(){
@@ -2350,7 +2420,18 @@ svg.wave{width:100%;height:auto;display:block;overflow:visible}
     ctx.fillText(state.name + ' 님의 2027', W / 2, 668);
 
     ctx.font = '700 46px ' + SERIF;
-    const lines = wrapLines(ctx, p.rx, W - 240);
+    const maxRx = W - 210;
+    let lines = null;
+    const words = String(p.rx).split(' ');
+    let bestScore = Infinity;
+    for (let i = 1; i < words.length; i++){
+      const a = words.slice(0, i).join(' '), b = words.slice(i).join(' ');
+      const wa = ctx.measureText(a).width, wb = ctx.measureText(b).width;
+      if (wa > maxRx || wb > maxRx) continue;
+      const sc = Math.max(wa, wb);
+      if (sc < bestScore){ bestScore = sc; lines = [a, b]; }
+    }
+    if (!lines) lines = wrapLines(ctx, p.rx, maxRx);
     lines.slice(0, 3).forEach((ln, i) => {
       ctx.fillStyle = '#F5D78E';
       ctx.fillText(ln, W / 2, 762 + i * 66);
@@ -2467,6 +2548,108 @@ svg.wave{width:100%;height:auto;display:block;overflow:visible}
   $('#sup-heart').addEventListener('click', () => {
     closeSupport();
     toast('마음은 이미 충분히 받았어요 💛 2027년도 같이 가요!');
+  });
+
+  /* =========================================================
+     후원 감사 연출 — 폭죽 + 로로 인사 + 랜덤 행운 카드
+  ========================================================= */
+  const THANKS_CARDS = [
+    {emoji:'🍪', title:'복 한 스푼', line:'붕어빵 먹고 힘난 로로가 2027년 복을 한 스푼 떠 드렸어요. 오늘 안에 작은 좋은 일 하나가 생겨요.'},
+    {emoji:'🌟', title:'오늘의 작은 행운', line:'평소보다 한 정거장 먼저 내려 보세요. 예상 못 한 좋은 소식이 그 길에 숨어 있어요.'},
+    {emoji:'🍀', title:'귀인 한 사람', line:'이번 주 안에 연락이 뜸했던 사람에게 안부를 전하면, 그 사람이 올해의 귀인이 돼요.'},
+    {emoji:'💛', title:'마음의 여유', line:'남을 챙기느라 미뤄 둔 내 일 하나를 오늘 먼저 하세요. 그게 2027년 운의 시작이에요.'},
+    {emoji:'🎋', title:'뜻밖의 제안', line:'망설이던 제안 하나에 "한번 해볼게요"라고 답해 보세요. 문은 그쪽에서 열려 있어요.'},
+    {emoji:'🌙', title:'잘 자는 복', line:'오늘 밤 한 시간 일찍 눕기. 이번 주 컨디션이 2027년의 판단력을 바꿔요.'},
+    {emoji:'🧧', title:'재물의 씨앗', line:'오늘 쓴 돈 중 하나를 기록해 두면, 다음 달에 새는 돈 한 곳이 눈에 보여요.'},
+    {emoji:'🕊', title:'관계의 온도', line:'고맙다는 말을 아끼지 마세요. 오늘 전한 한마디가 다음 달 도움으로 돌아와요.'}
+  ];
+  const CONFETTI_COLORS = ['#E8C170', '#F5D78E', '#FBF4E4', '#E8836B', '#F0A08F', '#9CC5E8', '#D97A8C', '#7E9B6A'];
+  let confettiRaf = null;
+
+  function confettiBurst(count){
+    const cv = $('#confetti-canvas');
+    if (!cv) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = window.innerWidth, H = window.innerHeight;
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)){
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    }
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const parts = [];
+    for (let i = 0; i < count; i++){
+      const left = i % 2 === 0;
+      parts.push({
+        x: W * (left ? 0.14 : 0.86) + (Math.random() - .5) * 90,
+        y: H * 0.66 + (Math.random() - .5) * 50,
+        vx: (left ? 1 : -1) * (1.6 + Math.random() * 7),
+        vy: -(6 + Math.random() * 8.5),
+        g: .22 + Math.random() * .13,
+        w: 5 + Math.random() * 7, h: 8 + Math.random() * 9,
+        rot: Math.random() * Math.PI * 2, vr: (Math.random() - .5) * .3,
+        color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+        life: 0
+      });
+    }
+    cancelAnimationFrame(confettiRaf);
+    let frames = 0;
+    (function tick(){
+      ctx.clearRect(0, 0, W, H);
+      frames++;
+      for (const q of parts){
+        q.vy += q.g; q.x += q.vx; q.y += q.vy; q.vx *= .995; q.rot += q.vr; q.life++;
+        ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.rot);
+        ctx.globalAlpha = Math.max(0, 1 - q.life / 150);
+        ctx.fillStyle = q.color; ctx.fillRect(-q.w / 2, -q.h / 2, q.w, q.h);
+        ctx.restore();
+      }
+      if (frames < 170) confettiRaf = requestAnimationFrame(tick);
+      else { ctx.clearRect(0, 0, W, H); ctx.setTransform(1, 0, 0, 1, 0, 0); }
+    })();
+  }
+
+  function rollThanksCard(reroll){
+    let idx = Math.floor(Math.random() * THANKS_CARDS.length);
+    if (reroll && THANKS_CARDS.length > 1 && idx === state.thanksIdx) idx = (idx + 1) % THANKS_CARDS.length;
+    state.thanksIdx = idx;
+    const c = THANKS_CARDS[idx];
+    $('#thanks-emoji').textContent = c.emoji;
+    $('#thanks-title').textContent = c.title;
+    $('#thanks-line').textContent = c.line;
+    const card = $('#thanks-card');
+    card.classList.remove('pop');
+    void card.offsetWidth;
+    card.classList.add('pop');
+  }
+
+  function openThanks(){
+    closeSupport();
+    const bd = $('#thanks-backdrop');
+    bd.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    $('#thanks-head').textContent = '복 한 스푼, 받아 두세요';
+    rollThanksCard(false);
+    confettiBurst(95);
+    setTimeout(() => confettiBurst(65), 420);
+    setTimeout(() => { try { bd.scrollTo({ top:0 }); } catch(e){} }, 0);
+  }
+
+  function closeThanks(){
+    const bd = $('#thanks-backdrop');
+    bd.classList.remove('open');
+    document.body.style.overflow = '';
+    cancelAnimationFrame(confettiRaf);
+    const cv = $('#confetti-canvas');
+    if (cv){ const ctx = cv.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); }
+  }
+
+  $('#btn-sup-done').addEventListener('click', openThanks);
+  $('#btn-thanks-again').addEventListener('click', () => { rollThanksCard(true); confettiBurst(34); });
+  $('#btn-thanks-close').addEventListener('click', closeThanks);
+  $('#thanks-backdrop').addEventListener('click', e => { if (e.target.id === 'thanks-backdrop') closeThanks(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && $('#thanks-backdrop').classList.contains('open')) closeThanks();
   });
 
   /* =========================================================
